@@ -123,11 +123,11 @@ Display tips:
 
 ### 6. Add the intro or outro (optional)
 ```bash
-bash scripts/add_outro.sh final.mp4 final_outro.mp4            # 2.5 s "Edited by Claude" card
-bash scripts/add_outro.sh final.mp4 final_outro.mp4 3 "مونطاج: Claude"  # custom length and text
-bash scripts/add_outro.sh --intro final.mp4 final_intro.mp4    # same card at the start
+bash scripts/add_outro.sh final.mp4 final_outro.mp4                       # 3 s animated "Edited by Claude" card at the end
+bash scripts/add_outro.sh --intro final.mp4 final_intro.mp4               # same card at the start
+bash scripts/add_outro.sh final.mp4 final_outro.mp4 4 "Captions by" Claude  # custom length, label and name
 ```
-The card matches the video's size and frame rate and fades in and out over silence.
+Dark card with a soft centred glow, a coral ✻, a small label and a large serif name that fade and slide in, and a coral underline that grows out from the centre. It matches the video's size and frame rate and plays over silence.
 
 ### 7. Check before you publish
 Watch the opening, the middle, the end and every language switch. Say clearly whether a human has listened to the result. Automated checks do not prove that every word is right.
