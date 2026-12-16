@@ -42,6 +42,7 @@ Paste this to Claude Code (or Codex) after installing:
 |---|---|
 | `skills/darija-word-captions/SKILL.md` | The skill: prerequisites, workflow, setup prompt |
 | `skills/darija-word-captions/scripts/align_words.py` | The alignment script (WhisperX, Arabic + English + French wav2vec2) |
+| `skills/darija-word-captions/scripts/add_outro.sh` | Adds an "Edited by Claude" intro or outro card (FFmpeg) |
 
 ## Alignment models
 

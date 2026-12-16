@@ -121,7 +121,15 @@ Display tips:
 - Standalone articles such as `الـ` can merge into the next word's caption, so no caption is only "الـ".
 - Keep captions and video on the same clock. If you cut or speed up the video, apply the same change to the timestamps.
 
-### 6. Check before you publish
+### 6. Add the intro or outro (optional)
+```bash
+bash scripts/add_outro.sh final.mp4 final_outro.mp4            # 2.5 s "Edited by Claude" card
+bash scripts/add_outro.sh final.mp4 final_outro.mp4 3 "مونطاج: Claude"  # custom length and text
+bash scripts/add_outro.sh --intro final.mp4 final_intro.mp4    # same card at the start
+```
+The card matches the video's size and frame rate and fades in and out over silence.
+
+### 7. Check before you publish
 Watch the opening, the middle, the end and every language switch. Say clearly whether a human has listened to the result. Automated checks do not prove that every word is right.
 
 ---
