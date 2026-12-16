@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Append a short "Edited by Claude" outro card to a finished video.
-# Usage: add_outro.sh input.mp4 output.mp4 [seconds] [text]
+# Add a short "Edited by Claude" card to the end (default) or start (--intro) of a video.
+# Usage: add_outro.sh [--intro] input.mp4 output.mp4 [seconds] [text]
 set -euo pipefail
 
-in=${1:?usage: add_outro.sh input.mp4 output.mp4 [seconds] [text]}
-out=${2:?usage: add_outro.sh input.mp4 output.mp4 [seconds] [text]}
+order='[main][ma][card][sa]'
+if [ "${1:-}" = --intro ]; then order='[card][sa][main][ma]'; shift; fi
+
+in=${1:?usage: add_outro.sh [--intro] input.mp4 output.mp4 [seconds] [text]}
+out=${2:?usage: add_outro.sh [--intro] input.mp4 output.mp4 [seconds] [text]}
 dur=${3:-2.5}
 text=${4:-Edited by Claude}
 
@@ -27,7 +30,7 @@ ffmpeg -y -hide_banner -loglevel error -i "$in" \
     [0:v]setsar=1,format=yuv420p[main];
     [0:a]aresample=48000,aformat=channel_layouts=stereo[ma];
     [2:a]atrim=0:${dur}[sa];
-    [main][ma][card][sa]concat=n=2:v=1:a=1[v][a]" \
+    ${order}concat=n=2:v=1:a=1[v][a]" \
   -map '[v]' -map '[a]' -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k \
   -movflags +faststart "$out"
 
